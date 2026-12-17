@@ -1,0 +1,11 @@
+/* The porch's own tones, taken by scripts/follow-porch.py from
+   https://raw.githubusercontent.com/FindYourFeathers/findyourfeathers.github.io/main/src/data/site.ts
+   Do not edit by hand: run the script again. */
+:root {
+  --tone-primary: #8c6aa0;
+  --tone-deep: #4b3657;
+  --tone-mid: #6d517d;
+  --tone-tint: #f4edf7;
+  --tone-on-dark: #cfb0e0;
+  --tone-on-dark-soft: #e7d5f0;
+}
