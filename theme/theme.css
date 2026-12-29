@@ -102,6 +102,9 @@
 
 .cal-body .cal-board, .cal-body .cal-subscribe { background: transparent; border: 0; padding: 0; margin: 0 0 4.5rem; }
 .cal-body .cal-empty { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.6; max-width: 30em; margin: 1.5rem 0 0; }
+.cal-body .cal-dots { color: var(--link); }
+/* Where the column is as wide as the window, an event's page starts below the bookmark. */
+@media (max-width: 70rem) { .cal-event-page .cal { padding-top: calc(var(--ribbon-h) - 2.75rem); } }
 .cal-body .cal-day { font-size: 1.5rem; border-bottom: 0; margin: 3rem 0 0.75rem; }
 .cal-body .cal-items { gap: 0; }
 .cal-body .cal-item { background: transparent; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 1.4rem 0; grid-template-columns: 10rem 1fr; }
