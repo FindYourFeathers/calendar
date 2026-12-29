@@ -71,3 +71,43 @@
 .cal-nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; }
 .cal .cal-intro { padding-top: calc(var(--ribbon-h) - 4.5rem + 1.25rem); }
 .cal h1, .cal h2, .cal h3 { font-weight: 400; }
+
+/* ------------------------------------------------------------------------------------------------------------------
+   The calendar's own look: a page with room on it (Dec 28, 2026). Wide space, the home's own lettering, plum and lilac,
+   and one feather lying between the welcome and the list. No boxes: the page keeps a place and says nothing the home has
+   not said. The feather is the home's own drawing, from this home's address (/marks/). Nothing moves. */
+@font-face { font-family: "Newsreader"; src: url("fonts/newsreader-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url("fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --font-heading: "Newsreader", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --link: var(--tone-mid); }
+:root[data-theme="dark"] { --link: var(--tone-on-dark); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --link: var(--tone-on-dark); } }
+.cal-body .cal-ribbon { left: calc(max(0px, 50% - 34rem) + clamp(1rem, 4vw, 2.5rem)); }
+.cal-body .cal { max-width: 56rem; padding-top: 1rem; padding-bottom: 6rem; }
+.cal-body .cal a:not(.cal-btn) { color: var(--link); }
+.cal-body .cal .cal-title a { color: var(--heading); }
+.cal-body .cal-follow li::marker { color: var(--link); }
+.cal-body .cal-intro { padding: calc(var(--ribbon-h) - 1rem) 0 0; }
+.cal-body .cal h1 { font-size: clamp(2.9rem, 9vw, 5.25rem); line-height: 1.02; letter-spacing: -0.02em; max-width: 12ch; margin: 0.6rem 0 1.6rem; }
+.cal-body .cal h2 { font-size: 1.9rem; letter-spacing: -0.01em; }
+.cal-body .cal-kicker { display: none; }
+.cal-event-page .cal-kicker { display: block; letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+/* The filled buttons take the deeper plum by day, so their words read easily. */
+.cal-body .cal-chip[aria-pressed="true"], .cal-body .cal a.cal-btn-main { background: var(--link); border-color: var(--link); }
+.cal-body .cal-lead { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.6; max-width: 34em; }
+
+/* The feather, at rest on a hairline. */
+.cal-body .cal-intro::after, .cal-body .cal-event::before { content: ""; display: block; height: 7rem; margin: 3rem 0 2.5rem;
+  background: linear-gradient(var(--rule), var(--rule)) 0 50% / calc(50% - 5rem) 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 100% 50% / calc(50% - 5rem) 1px no-repeat, url("/marks/feather-light-or-dark.svg") center / auto 7rem no-repeat; }
+.cal-body .cal-event::before { margin: 0 0 1.5rem; }
+
+.cal-body .cal-board, .cal-body .cal-subscribe { background: transparent; border: 0; padding: 0; margin: 0 0 4.5rem; }
+.cal-body .cal-empty { font-family: var(--font-heading); font-size: 1.35rem; line-height: 1.6; max-width: 30em; margin: 1.5rem 0 0; }
+.cal-body .cal-day { font-size: 1.5rem; border-bottom: 0; margin: 3rem 0 0.75rem; }
+.cal-body .cal-items { gap: 0; }
+.cal-body .cal-item { background: transparent; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 1.4rem 0; grid-template-columns: 10rem 1fr; }
+.cal-body .cal-item .cal-time { font-weight: 500; }
+.cal-body .cal-title { font-size: 1.4rem; }
+.cal-body .cal-facts { background: transparent; border-width: 1px 0; border-radius: 0; padding: 1.5rem 0; }
+.cal-body .cal-foot { border-top: 0; }
+.cal-body .cal-foot-in { max-width: 56rem; }
+@media (max-width: 40rem) { .cal-body .cal-item { grid-template-columns: 1fr; } .cal-body .cal-intro::after { height: 5rem; margin: 2rem 0 1.75rem; background-size: calc(50% - 3.5rem) 1px, calc(50% - 3.5rem) 1px, auto 5rem; } }
